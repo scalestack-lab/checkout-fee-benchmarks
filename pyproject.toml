@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "portus-checkout-fees"
+version = "0.1.0"
+description = "Deterministic Dec 2026 checkout fee comparator: Whop vs Gumroad ($20K tier), Lemon Squeezy, Stripe + Rewardful, and Patreon."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Portus Payment Ops" }]
+keywords = ["whop", "gumroad", "lemon-squeezy", "merchant-of-record", "checkout", "fees", "calculator"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://pay.portus.co.za/"
+"Interactive Calculator" = "https://pay.portus.co.za/?utm_source=pypi&utm_medium=pkg"
+"MCP Server" = "https://pay.portus.co.za/mcp"
+Repository = "https://github.com/scalestack-lab/checkout-fee-benchmarks"
+
+[project.scripts]
+portus-fees = "portus_checkout_fees.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/portus_checkout_fees"]
